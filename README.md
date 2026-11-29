@@ -85,7 +85,11 @@ The Linux version can load games directly from ISO, CHD or ZIP/RAR/7z files (plu
 ./nuance /path/to/game.zip
 ./nuance /path/to/game.iso
 ./nuance /path/to/NUON/nuon.run
+./nuance -mute /path/to/game.zip
 ```
+
+`-mute` turns off sound output (the program still runs its audio as usual), which is
+handy for automated test runs.
 
 Audio output uses miniaudio (bundled) which auto-detects PulseAudio or ALSA.
 Video uses X11/GLX with GLEW (bundled source).  ZIP/RAR/7z/ISO/CHD files are mounted
@@ -118,7 +122,11 @@ The Windows build can also load games directly from ISO, CHD and ZIP files
 Nuance.exe C:\path\to\game.zip
 Nuance.exe C:\path\to\game.iso
 Nuance.exe C:\path\to\NUON\nuon.run
+Nuance.exe -mute C:\path\to\game.cof
 ```
+
+`-mute` turns off sound output (the program still runs its audio as usual), which is
+handy for automated test runs.
 
 You can also drag-and-drop a `.run` / `.cd` / `.cof` / `.nuon` / `.iso` / `.chd` / `.img` / `.zip`
 onto either the control panel window, or the game window - it will go through the

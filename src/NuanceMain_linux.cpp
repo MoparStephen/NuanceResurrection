@@ -4,6 +4,7 @@
 #include "basetypes.h"
 #include <cstdio>
 #include <cstdlib>
+#include <cstring>
 #include <string>
 #include <vector>
 #include <GL/glew.h>
@@ -189,12 +190,21 @@ int main(int argc, char* argv[])
   // Initialize OpenGL viewport
   OnDisplayResize(display.clientWidth, display.clientHeight);
 
-  if (argc > 1) {
-    if (Load(argv[1]))
+  const char* romFile = nullptr;
+  for (int a = 1; a < argc; a++) {
+    if (strcmp(argv[a], "-mute") == 0)
+      nuonEnv.SetHostMute(true); // no sound output (the program still runs its audio as usual)
+    else if (!romFile)
+      romFile = argv[a];
+  }
+
+  if (romFile) {
+    if (Load(romFile))
       load4firsttime = false;
   } else {
-    printf("Usage: nuance <rom_file>\n");
+    printf("Usage: nuance [-mute] <rom_file>\n");
     printf("  Supported formats: .run, .cd, .nuon, .cof, .iso, .img, .zip, .7z, .chd\n");
+    printf("  -mute  no sound output\n");
   }
 
   nuonEnv.videoDisplayCycleCount = 0;
