@@ -185,6 +185,7 @@ int main(int argc, char* argv[])
   display.applyControllerState = ApplyControllerState;
   display.resizeHandler = OnDisplayResize;
   display.paintHandler = OnDisplayPaint;
+  bVideoKeep4x3 = nuonEnv.bLockAspect4x3; // picture only; the window itself isn't locked here
 
   display.Create();
 
