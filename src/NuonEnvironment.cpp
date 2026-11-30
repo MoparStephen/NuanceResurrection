@@ -77,7 +77,7 @@ extern VidDisplay structMainDisplay;
     {
       const uint32 ringStart = r % ringSize;
       const uint32 firstChunk = (ringStart + toCopy <= ringSize) ? toCopy : (ringSize - ringStart);
-      if(nuonEnv->audioMuted.load(std::memory_order_relaxed))
+      if(nuonEnv->audioMuted.load(std::memory_order_relaxed) || nuonEnv->hostMuted.load(std::memory_order_relaxed))
         memset(pOutput, 0, toCopy); // still drain the ring, but emit silence
       else
       {

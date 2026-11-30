@@ -1159,10 +1159,23 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 
   //
 
-  if (lpCmdLine && lpCmdLine[0] != '\0') // load via commandline
+  // Command line: [options] [file]. Options start with '-':
+  //   -mute  no sound output (the program still runs its audio as usual)
+  string fileName(lpCmdLine ? lpCmdLine : "");
+  size_t argPos = 0;
+  while ((argPos = fileName.find_first_not_of(' ', argPos)) != string::npos && fileName[argPos] == '-')
   {
-    string fileName(lpCmdLine);
-    if (lpCmdLine[0] == '\"')
+    const size_t optEnd = fileName.find(' ', argPos);
+    const string option = fileName.substr(argPos, (optEnd == string::npos) ? string::npos : optEnd - argPos);
+    if (_stricmp(option.c_str(), "-mute") == 0)
+      nuonEnv.SetHostMute(true);
+    argPos = (optEnd == string::npos) ? fileName.size() : optEnd;
+  }
+  fileName = (argPos == string::npos) ? string() : fileName.substr(argPos);
+
+  if (!fileName.empty()) // load via commandline
+  {
+    if (fileName[0] == '\"')
     {
       size_t idx = fileName.find_last_of('\"');
       if(idx != string::npos)

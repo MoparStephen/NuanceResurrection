@@ -110,6 +110,7 @@ public:
   void InitAudio();
   void CloseAudio();
   void MuteAudio(const bool mute);
+  void SetHostMute(const bool mute) { hostMuted.store(mute, std::memory_order_relaxed); } // -mute switch
   void StopAudio();
   void RestartAudio();
   void SetAudioVolume(uint32 volume);
@@ -288,6 +289,7 @@ private:
   ma_device* audioDevice;
   uint32 audioDeviceRate;       // sample rate the device was last initialized at (0 if no device)
   std::atomic<bool> audioMuted; // read by audio thread, written by main thread
+  std::atomic<bool> hostMuted{false}; // -mute command line switch: silence the host output, whatever the program does
   float audioVolume;            // 0.0..1.0
 
   // SPSC ring of pre-byte-swapped audio bytes. Producer = main loop (push one Nuon period at a time)
